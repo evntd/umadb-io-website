@@ -47,6 +47,7 @@ export default defineConfig({
                     { text: 'Elixir', link: '/clients/elixir' },
                     { text: 'Java', link: '/clients/java' },
                     { text: 'Python', link: '/clients/python' },
+                    { text: 'TypeScript', link: '/clients/typescript' },
                     { text: 'PHP', link: '/clients/php' },
                     { text: 'Rust', link: '/clients/rust' },
                 ]
@@ -75,6 +76,7 @@ export default defineConfig({
                     { text: 'Elixir', link: '/clients/elixir' },
                     { text: 'Java', link: '/clients/java' },
                     { text: 'Python', link: '/clients/python' },
+                    { text: 'TypeScript', link: '/clients/typescript' },
                     { text: 'PHP', link: '/clients/php' },
                     { text: 'Rust', link: '/clients/rust' },
                 ]

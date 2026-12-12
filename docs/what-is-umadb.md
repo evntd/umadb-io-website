@@ -51,6 +51,7 @@ Then try out one of the clients:
 * [Elixir client](./clients/elixir)
 * [Java client](./clients/java)
 * [Python client](./clients/python)
+* [TypeScript client](./clients/typescript)
 * [PHP client](./clients/php)
 * [Rust client](./clients/rust)
 

@@ -39,6 +39,117 @@ pip install "umadb" && pip freeze > requirements.txt
 ```
 :::
 
+## Running the UmaDB Server
+
+The `umadb` package also bundles the Rust-powered UmaDB server as a CLI command.
+
+::: tabs
+== uvx
+```bash
+uvx umadb
+```
+== pipx
+```bash
+pipx run umadb
+```
+== installed CLI
+```bash
+umadb
+```
+== python -m
+```bash
+python -m umadb
+```
+:::
+
+### Server Options & Environment Variables
+
+Command-line options take precedence over environment variables, which take precedence over built-in defaults:
+
+| CLI Option               | Environment Variable          |
+|--------------------------|-------------------------------|
+| `--listen`               | `UMADB_LISTEN`                |
+| `--db-path`              | `UMADB_DB_PATH`               |
+| `--tls-cert`             | `UMADB_TLS_CERT`              |
+| `--tls-key`              | `UMADB_TLS_KEY`               |
+| `--api-key`              | `UMADB_API_KEY`               |
+| `--read-method`          | `UMADB_READ_METHOD`           |
+| `--page-cache-max-pages` | `UMADB_PAGE_CACHE_MAX_PAGES`  |
+| `--page-cache-max-mb`    | `UMADB_PAGE_CACHE_MAX_MB`     |
+| `--zero-fill-pages`      | `UMADB_ZERO_FILL_PAGES`       |
+
+Boolean environment variable values accepted for `UMADB_ZERO_FILL_PAGES` are `1`/`0`, `true`/`false`, `yes`/`no`, and `on`/`off` (case-insensitive).
+
+```bash
+UMADB_LISTEN=0.0.0.0:50051 UMADB_DB_PATH=./uma.db umadb
+```
+
+## Testing
+
+The `umadb` package includes helpers for running isolated tests against a temporary UmaDB server. Each helper starts a fresh server on an ephemeral port using a temporary database directory and shuts it down automatically when the test finishes.
+
+* **`umadb_client`** — starts a temporary server and provides a connected `Client`.
+* **`umadb_server_url`** — starts a temporary server and provides its connection URI.
+
+::: tabs
+== pytest
+When `umadb` is installed, its `pytest` plugin is discovered automatically—no imports or configuration required. *(To disable the auto-loaded plugin, run `pytest -p no:umadb`.)*
+
+```python
+from umadb import Client, Event
+
+
+def test_with_client(umadb_client: Client) -> None:
+    event = Event(event_type="UserCreated", data=b"user data", tags=["user:123"])
+    position = umadb_client.append([event])
+    events = list(umadb_client.read())
+
+    assert len(events) == 1
+    assert events[0].position == position
+
+
+def test_with_server_url(umadb_server_url: str) -> None:
+    with Client(umadb_server_url) as client:
+        event = Event(event_type="UserCreated", data=b"user data", tags=["user:123"])
+        position = client.append([event])
+        events = list(client.read())
+
+        assert len(events) == 1
+        assert events[0].position == position
+```
+== unittest
+The `umadb.testing` module provides context managers with no `pytest` dependency:
+
+```python
+import unittest
+from umadb import Client, Event
+from umadb.testing import umadb_client, umadb_server_url
+
+
+class TestUmaDb(unittest.TestCase):
+    def test_with_client(self) -> None:
+        with umadb_client() as client:
+            event = Event(event_type="UserCreated", data=b"user data", tags=["user:123"])
+            position = client.append([event])
+            events = list(client.read())
+
+            self.assertEqual(len(events), 1)
+            self.assertEqual(events[0].position, position)
+
+    def test_with_server_url(self) -> None:
+        with (
+            umadb_server_url() as url,
+            Client(url) as client,
+        ):
+            event = Event(event_type="UserCreated", data=b"user data", tags=["user:123"])
+            position = client.append([event])
+            events = list(client.read())
+
+            self.assertEqual(len(events), 1)
+            self.assertEqual(events[0].position, position)
+```
+:::
+
 ## Connecting to UmaDB
 
 Use the `Client` class as the main entry point for connecting to an UmaDB server.
@@ -272,11 +383,12 @@ query = umadb.Query(
     ]
 )
 
-for item in client.read(query):
-    print(f"Read sequenced event: {item.position}: {item.event}")
+with client.read(query) as read_response:
+    for item in read_response:
+        print(f"Read sequenced event: {item.position}: {item.event}")
 
-last_known = resp.head()
-print("Last known position:", last_known)
+    last_known = read_response.head()
+    print("Last known position:", last_known)
 ```
 
 ## Subscribing
@@ -291,7 +403,7 @@ def subscribe(
 ) -> Subscription:
     ...
 ```
-The `Client.subscription()` method can be used for projecting events into
+The `Client.subscribe()` method can be used for projecting events into
 materialized views in CQRS. An optional [`Query`](#query) can be provided to select by tags and types.
 
 ### Parameters
@@ -323,10 +435,11 @@ query = umadb.Query(
 )
 
 # Subscribe to sequenced events
-for item in client.subscribe(query):
-    print("Received:", item.position, item.event)
-    # Break infinite loop...
-    break
+with client.subscribe(query) as subscription:
+    for item in subscription:
+        print("Received:", item.position, item.event)
+        # Break infinite loop...
+        break
 ```
 
 ## Getting Head Position
@@ -669,13 +782,13 @@ consistency_boundary = umadb.Query(
 )
 
 # Read events for a decision model
-read_response = client.read(query=consistency_boundary)
-for result in read_response:
-    print(f"Got event at position {result.position}: {result.event}")
+with client.read(query=consistency_boundary) as read_response:
+    for result in read_response:
+        print(f"Got event at position {result.position}: {result.event}")
 
-# Remember the "last known" position for the read
-last_known = read_response.head()
-print("Last known position is:", last_known)
+    # Remember the "last known" position for the read
+    last_known = read_response.head()
+    print("Last known position is:", last_known)
 
 # Create an event with a UUID and metadata
 event = umadb.Event(
@@ -757,13 +870,13 @@ consistency_boundary = umadb.Query(
 )
 
 # Read events for a decision model
-read_response = client.read(query=consistency_boundary)
-for result in read_response:
-    print(f"Got event at position {result.position}: {result.event}")
+with client.read(query=consistency_boundary) as read_response:
+    for result in read_response:
+        print(f"Got event at position {result.position}: {result.event}")
 
-# Remember the "last known" position for the read
-last_known = read_response.head()
-print("Last known position is:", last_known)
+    # Remember the "last known" position for the read
+    last_known = read_response.head()
+    print("Last known position is:", last_known)
 
 # Create an event with a UUID to enable idempotent append and metadata
 event = umadb.Event(
@@ -821,8 +934,9 @@ except umadb.IntegrityError as e:
     print("Conflicting event was rejected:", e)
     
 # Show sequenced event has the given tracking information
-for sequenced in client.read(after=last_known):
-    assert sequenced.tracking_info == tracking_info 
+with client.read(after=last_known) as read_response:
+    for sequenced in read_response:
+        assert sequenced.tracking_info == tracking_info 
 ```
 
 ## Example with Health Checking
