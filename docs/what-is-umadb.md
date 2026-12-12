@@ -45,14 +45,14 @@ UmaDB makes new events fully durable before acknowledgements are returned to cli
 Get started by [installing UmaDB](./install) or using the [Docker image](./docker).
 
 Then try out one of the clients:
+* [Python client](./clients/python)
+* [Java client](./clients/java)
 * [.NET clients](./clients/dotnet/index)
   * [C# client](./clients/dotnet/csharp)
   * [F# client](./clients/dotnet/fsharp)
-* [Elixir client](./clients/elixir)
-* [Java client](./clients/java)
-* [Python client](./clients/python)
 * [TypeScript client](./clients/typescript)
-* [PHP client](./clients/php)
 * [Rust client](./clients/rust)
+* [Elixir client](./clients/elixir)
+* [PHP client](./clients/php)
 
 

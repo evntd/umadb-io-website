@@ -29,7 +29,6 @@ export default defineConfig({
                 text: 'Server',
                 items: [
                     { text: 'What is UmaDB?', link: '/what-is-umadb' },
-                    { text: 'Quick Start', link: '/quick-start' },
                     { text: 'Install Guide', link: '/install' },
                     { text: 'Using the CLI', link: '/cli' },
                     { text: 'Key Features', link: '/key-features' },
@@ -43,13 +42,13 @@ export default defineConfig({
             {
                 text: 'Clients',
                 items: [
-                    { text: '.NET', link: '/clients/dotnet/', activeMatch: '/clients/dotnet/' },
-                    { text: 'Elixir', link: '/clients/elixir' },
-                    { text: 'Java', link: '/clients/java' },
                     { text: 'Python', link: '/clients/python' },
+                    { text: 'Java', link: '/clients/java' },
+                    { text: '.NET', link: '/clients/dotnet/', activeMatch: '/clients/dotnet/' },
                     { text: 'TypeScript', link: '/clients/typescript' },
-                    { text: 'PHP', link: '/clients/php' },
                     { text: 'Rust', link: '/clients/rust' },
+                    { text: 'Elixir', link: '/clients/elixir' },
+                    { text: 'PHP', link: '/clients/php' },
                 ]
             },
         ],
@@ -58,7 +57,6 @@ export default defineConfig({
                 text: 'Server',
                 items: [
                     { text: 'What is UmaDB?', link: '/what-is-umadb' },
-                    { text: 'Quick Start', link: '/quick-start' },
                     { text: 'Install Guide', link: '/install' },
                     { text: 'Using the CLI', link: '/cli' },
                     { text: 'Key Features', link: '/key-features' },
@@ -72,13 +70,13 @@ export default defineConfig({
             {
                 text: 'Clients',
                 items: [
-                    { text: '.NET', link: '/clients/dotnet/', activeMatch: '/clients/dotnet/' },
-                    { text: 'Elixir', link: '/clients/elixir' },
-                    { text: 'Java', link: '/clients/java' },
                     { text: 'Python', link: '/clients/python' },
+                    { text: 'Java', link: '/clients/java' },
+                    { text: '.NET', link: '/clients/dotnet/', activeMatch: '/clients/dotnet/' },
                     { text: 'TypeScript', link: '/clients/typescript' },
-                    { text: 'PHP', link: '/clients/php' },
                     { text: 'Rust', link: '/clients/rust' },
+                    { text: 'Elixir', link: '/clients/elixir' },
+                    { text: 'PHP', link: '/clients/php' },
                 ]
             },
             { text: 'GitHub', link: 'https://github.com/umadb-io/umadb' },
@@ -127,7 +125,7 @@ export default defineConfig({
         // 2. Else if home page → "UmaDB"
         // 3. Else → `${pageData.title} | UmaDB`
         const title =
-            pageData.frontmatter.title ??
+            pageData.frontmatter.title ||
             (isHome ? 'UmaDB' : `${pageData.title} | UmaDB`);
 
         const description =
@@ -135,7 +133,8 @@ export default defineConfig({
             pageData.description ||
             'High-performance open-source event store for Dynamic Consistency Boundaries.';
 
-        const image = pageData.frontmatter.image ||
+        const image =
+            pageData.frontmatter.image ||
             'https://umadb.io/images/UmaDB-brand-figure-torso-and-lettering.png';
 
         // Build canonical URL

@@ -11,9 +11,10 @@ head:
 
 The npm package [`umadb`](https://www.npmjs.com/package/umadb) provides a Rust-powered UmaDB server and an
 asynchronous client for reading and appending events to UmaDB over its [gRPC API](../grpc-api.md) using
-[Rust-powered bindings](./rust) via [NAPI-RS](https://napi.rs/).
+[Rust-powered bindings](./rust) via [NAPI-RS](https://napi.rs/). Requires Node.js >= 20.
 
-Requires Node.js >= 20.
+It is adapted into [Emmett](https://event-driven-io.github.io/emmett/)
+via the [@umadb/emmett](https://www.npmjs.com/@umadb/emmett) package.
 
 ## Installation
 
@@ -49,29 +50,7 @@ umadb
 ```
 :::
 
-### Server Options & Environment Variables
-
-Command-line options take precedence over environment variables, which take precedence over built-in defaults:
-
-| CLI Option               | Environment Variable         |
-|--------------------------|------------------------------|
-| `--listen`               | `UMADB_LISTEN`               |
-| `--db-path`              | `UMADB_DB_PATH`              |
-| `--tls-cert`             | `UMADB_TLS_CERT`             |
-| `--tls-key`              | `UMADB_TLS_KEY`              |
-| `--api-key`              | `UMADB_API_KEY`              |
-| `--read-method`          | `UMADB_READ_METHOD`          |
-| `--page-cache-max-pages` | `UMADB_PAGE_CACHE_MAX_PAGES` |
-| `--page-cache-max-mb`    | `UMADB_PAGE_CACHE_MAX_MB`    |
-| `--zero-fill-pages`      | `UMADB_ZERO_FILL_PAGES`      |
-| `--pipelined-writer`     | `UMADB_PIPELINED_WRITER`     |
-| `--max-blocking-threads` | `UMADB_MAX_BLOCKING_THREADS` |
-
-Boolean environment variable values accepted for `UMADB_ZERO_FILL_PAGES` and `UMADB_PIPELINED_WRITER` are `true` and `false`.
-
-```bash
-UMADB_LISTEN=0.0.0.0:50051 UMADB_DB_PATH=./uma.db npx umadb
-```
+The [Command Line Interface](../cli) guide explains configuration options and TLS setup.
 
 ## Testing
 

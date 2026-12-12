@@ -7,6 +7,7 @@ head:
     - name: keywords
       content: UmaDB, client, Python
 ---
+
 # Python Client for UmaDB
 
 The Python package [`umadb`](https://pypi.org/project/umadb/) is available on PyPI and provides a synchronous
@@ -62,27 +63,8 @@ python -m umadb
 ```
 :::
 
-### Server Options & Environment Variables
+The [Command Line Interface](../cli) guide explains configuration options and TLS setup.
 
-Command-line options take precedence over environment variables, which take precedence over built-in defaults:
-
-| CLI Option               | Environment Variable          |
-|--------------------------|-------------------------------|
-| `--listen`               | `UMADB_LISTEN`                |
-| `--db-path`              | `UMADB_DB_PATH`               |
-| `--tls-cert`             | `UMADB_TLS_CERT`              |
-| `--tls-key`              | `UMADB_TLS_KEY`               |
-| `--api-key`              | `UMADB_API_KEY`               |
-| `--read-method`          | `UMADB_READ_METHOD`           |
-| `--page-cache-max-pages` | `UMADB_PAGE_CACHE_MAX_PAGES`  |
-| `--page-cache-max-mb`    | `UMADB_PAGE_CACHE_MAX_MB`     |
-| `--zero-fill-pages`      | `UMADB_ZERO_FILL_PAGES`       |
-
-Boolean environment variable values accepted for `UMADB_ZERO_FILL_PAGES` are `1`/`0`, `true`/`false`, `yes`/`no`, and `on`/`off` (case-insensitive).
-
-```bash
-UMADB_LISTEN=0.0.0.0:50051 UMADB_DB_PATH=./uma.db umadb
-```
 
 ## Testing
 
