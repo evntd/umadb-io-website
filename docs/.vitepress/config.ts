@@ -42,10 +42,10 @@ export default defineConfig({
             {
                 text: 'Clients',
                 items: [
+                    { text: 'TypeScript', link: '/clients/typescript' },
                     { text: 'Python', link: '/clients/python' },
                     { text: 'Java', link: '/clients/java' },
                     { text: '.NET', link: '/clients/dotnet/', activeMatch: '/clients/dotnet/' },
-                    { text: 'TypeScript', link: '/clients/typescript' },
                     { text: 'Rust', link: '/clients/rust' },
                     { text: 'Elixir', link: '/clients/elixir' },
                     { text: 'PHP', link: '/clients/php' },
@@ -70,10 +70,10 @@ export default defineConfig({
             {
                 text: 'Clients',
                 items: [
+                    { text: 'TypeScript', link: '/clients/typescript' },
                     { text: 'Python', link: '/clients/python' },
                     { text: 'Java', link: '/clients/java' },
                     { text: '.NET', link: '/clients/dotnet/', activeMatch: '/clients/dotnet/' },
-                    { text: 'TypeScript', link: '/clients/typescript' },
                     { text: 'Rust', link: '/clients/rust' },
                     { text: 'Elixir', link: '/clients/elixir' },
                     { text: 'PHP', link: '/clients/php' },

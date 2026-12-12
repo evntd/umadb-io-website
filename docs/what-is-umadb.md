@@ -48,8 +48,6 @@ Then try out one of the clients:
 * [Python client](./clients/python)
 * [Java client](./clients/java)
 * [.NET clients](./clients/dotnet/index)
-  * [C# client](./clients/dotnet/csharp)
-  * [F# client](./clients/dotnet/fsharp)
 * [TypeScript client](./clients/typescript)
 * [Rust client](./clients/rust)
 * [Elixir client](./clients/elixir)
